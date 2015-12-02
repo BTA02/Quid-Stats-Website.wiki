@@ -2,6 +2,8 @@ Welcome to the Quid-Stats-Website wiki!
 
 These are things I need to do yet
 
+NUMBER 1:
+
 Reorganized a ton of stuff. Namely:
 
 deleted a ton of repeated HTML code. There's now a base layout.erb which has all of your CSS and JS includes. Each page is inserted into the yield in the middle of the page. Everything should work the same.
@@ -11,3 +13,37 @@ Your original issue was that you had hella copies of each js library in weird pl
 
 Hopefully this helps more than it hurts and will let you develop with fewer tricky issues. Let me know if you need explanations on anything.
 
+
+
+NUMBER 2:
+
+Sure. So angular is implementing a design pattern called MVC: Model, View, Controller.
+
+the Model is where the data stored (eg: ng-model). The View is what the users sees (buttons, etc). The Controller is the code that ties those together (literally called StatsController or something). (Aside, angular is a little weird because the model is very closely integrated with the controller since it lives on the controller's scope, but traditionally the model is a database or something.)
+
+The controller's core purpose is to tie functionality together and act as a messenger for the view and the model. See this SO answer.
+
+Ideally, you're only loading 1 main controller per page, and it's individual to that page. So, there'll be ReadStatsController, WriteStatsController, VideoController, etc. You can put these all in your main js file (they can also be split out, but that's not necessary). They're initialized on the page you want them with the ng-controller directive. But, instead of putting that in the layout, the layout will have no controller and then the first div for each partial will init the proper controller.
+
+The only other thing is that all the controllers are separate, so anything that you use in multiple (say, reading from a database (which you don't do in the js, so it's fine)) needs to go somewhere. Angular provides "Services" for this exact purpose, which are functions you can inject into controllers.
+
+Does that make sense. It seems like you can make some fairly distinct controllers and clean up your code dramatically.
+
+NUMBER 3:
+
+Check out my refbook repository. It's sinatra with some very light angular. I can also make a simple example 
+
+
+
+
+
+
+~DB
+
+NUMBER 4:
+
+Here's a dirt simple angular/sinatra example: https://dl.dropboxusercontent.com/u/20865525/angsin.zip
+
+Run it with bundle exec ruby angsin.rb
+
+Let me know if that does or doesn't make sense.
